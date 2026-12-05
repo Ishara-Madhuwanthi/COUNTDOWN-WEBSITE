@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Live single-page Festival Countdown for Christmas, New Year's Day, Thai Pongal, Ramazan, Sinhala & Tamil New Year, Vesak Poya, and Deepavali." />
+  <title>Festival Countdown — Live Cultural &amp; Holiday Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Full-bleed atmospheric background layers with CSS gradient fallback -->
+  <div class="backdrop" id="backdrop" aria-hidden="true">
+    <div class="backdrop-fallback" id="backdrop-fallback"></div>
+    <img class="backdrop-img is-visible" id="backdrop-img-a" src="" alt="" />
+    <img class="backdrop-img" id="backdrop-img-b" src="" alt="" />
+    <div class="backdrop-scrim"></div>
+    <div class="backdrop-glow" id="backdrop-glow"></div>
+  </div>
+
+  <div class="page-shell">
+    <!-- Top header + "Next Up" live banner -->
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polyline points="12 7 12 12 15.5 14"></polyline>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <span class="brand-title">Festival Countdown</span>
+          <span class="brand-clock" id="local-clock" aria-live="off">--:--:--</span>
+        </div>
+      </div>
+
+      <button type="button" class="next-up-banner" id="next-up-banner" aria-label="Jump to next upcoming festival">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span class="next-up-label" id="next-up-label">Next Up</span>
+        <span class="next-up-value" id="next-up-value">Loading…</span>
+        <span class="next-up-action" id="next-up-action">Focus</span>
+      </button>
+    </header>
+
+    <main class="main-content">
+      <!-- Focused Hero Countdown Stage -->
+      <section class="hero-stage" id="hero-stage" aria-live="polite">
+        <div class="hero-card">
+          <div class="hero-meta-row">
+            <div class="badge-group">
+              <span class="pill pill-tradition" id="hero-tradition">Festival</span>
+              <span class="pill pill-status" id="hero-status" hidden>Next Up</span>
+              <span class="pill pill-custom" id="hero-custom-badge" hidden>Custom Date</span>
+            </div>
+
+            <div class="hero-actions" id="hero-actions">
+              <button
+                type="button"
+                class="btn-ghost"
+                id="toggle-date-editor"
+                aria-expanded="false"
+                aria-controls="date-editor-panel"
+                hidden
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                <span>Adjust Date</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-heading">
+            <h1 class="hero-title" id="hero-title">Christmas</h1>
+            <p class="hero-subtitle" id="hero-subtitle">December 25 celebration</p>
+          </div>
+
+          <div class="hero-date-line">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span id="hero-target-date">Friday, December 25, 2026</span>
+            <span class="date-note" id="hero-date-note"></span>
+          </div>
+
+          <!-- Inline Date Adjustment Panel for Lunar / Cultural Festivals -->
+          <div class="date-editor-panel" id="date-editor-panel" hidden>
+            <form class="date-editor-form" id="date-editor-form">
+              <div class="date-editor-copy">
+                <strong>Adjust lunar / cultural date</strong>
+                <span id="date-editor-hint">Customize the local sighting or regional date for this festival.</span>
+              </div>
+              <div class="date-editor-controls">
+                <label class="sr-only" for="custom-date-input">Festival date</label>
+                <input type="date" id="custom-date-input" class="date-input" required />
+                <button type="submit" class="btn-primary">Apply</button>
+                <button type="button" class="btn-secondary" id="reset-date-btn">Reset Default</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Celebration Banner when happening today -->
+          <div class="celebration-banner" id="celebration-banner" hidden>
+            <span class="celebration-spark" aria-hidden="true">✨</span>
+            <span id="celebration-message">Happy Festival! Celebrating today — rolls over automatically tomorrow.</span>
+          </div>
+
+          <!-- Live 4-Unit Countdown Grid -->
+          <div class="countdown-grid" role="timer" aria-label="Live countdown timer">
+            <div class="time-tile">
+              <span class="time-value" id="cd-days">00</span>
+              <span class="time-label">Days</span>
+            </div>
+            <div class="time-tile">
+              <span class="time-value" id="cd-hours">00</span>
+              <span class="time-label">Hours</span>
+            </div>
+            <div class="time-tile">
+              <span class="time-value" id="cd-minutes">00</span>
+              <span class="time-label">Minutes</span>
+            </div>
+            <div class="time-tile is-seconds">
+              <span class="time-value" id="cd-seconds">00</span>
+              <span class="time-label">Seconds</span>
+            </div>
+          </div>
+
+          <!-- Year progress / proximity indicator -->
+          <div class="progress-wrap">
+            <div class="progress-header">
+              <span id="progress-label">Countdown progress</span>
+              <span id="progress-percent">0%</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-track">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Festival Selector Cards / Tabs -->
+      <section class="selector-section" aria-label="Choose a festival">
+        <div class="selector-header">
+          <div>
+            <h2 class="selector-title">All 7 Festivals</h2>
+            <p class="selector-caption">Select any occasion to focus its backdrop and live countdown.</p>
+          </div>
+          <div class="sort-toggle" role="group" aria-label="Sort festivals">
+            <button type="button" class="sort-btn is-active" data-sort="upcoming" id="sort-upcoming">Soonest First</button>
+            <button type="button" class="sort-btn" data-sort="calendar" id="sort-calendar">Fixed Order</button>
+          </div>
+        </div>
+
+        <div class="festival-grid" id="festival-grid" role="tablist" aria-label="Festivals">
+          <!-- Populated dynamically by script.js -->
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <p>Dates adjust automatically each year once a celebration concludes. Lunar &amp; cultural dates can be fine-tuned anytime.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
